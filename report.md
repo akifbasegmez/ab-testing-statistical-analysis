@@ -42,7 +42,7 @@ The workbook contains one record per unique user. The 50/50 sample-ratio mismatc
 
 - Preserve user-level randomization and avoid stopping tests based on interim significance.
 - The planning case study uses paywall-to-purchase conversion; the results here use install-to-payment conversion. Do not compare their baseline percentages directly.
-- The supplied workbook contains 19,998 distinct user IDs, with no repeated IDs. Public CSVs contain group and daily aggregates to avoid exposing individual identifiers.
-- Run `python analysis.py` to reproduce the study period, conversion rates, effect sizes, confidence intervals, z-test, sample-ratio check and daily comparison. To verify an available de-identified event-level CSV, run `python analysis.py path/to/event-data.csv`.
+- The supplied workbook contains 19,998 distinct user IDs, with no repeated IDs. The published [event-level dataset](ab-test-event-data.csv) omits user IDs and retains timestamps, variant assignments and conversion outcomes. The derived daily counts match the published aggregates exactly.
+- Run `python analysis.py` to reproduce the study period, conversion rates, effect sizes, confidence intervals, z-test, sample-ratio check and daily comparison. The script validates the included event-level CSV by default; an alternative compatible CSV can be supplied as a command-line argument.
 
 This is a portfolio case study; no production rollout is claimed.
