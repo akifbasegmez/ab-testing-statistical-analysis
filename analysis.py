@@ -1,7 +1,6 @@
-"""Reproduce conversion statistics from the verified daily data.
+"""Reproduce conversion statistics from the de-identified event data.
 
-Optional: supply a de-identified event CSV as an argument to re-aggregate
-the observations. Its columns must be timestamp, test_group, conversion.
+An alternative event CSV can be supplied as an argument. Its columns must be timestamp, test_group, conversion.
 """
 import csv
 import sys
@@ -59,9 +58,9 @@ def analyze(daily):
 
 if __name__ == "__main__":
     published = load_daily(ROOT / "daily-conversion.csv")
-    if len(sys.argv) > 1:
-        observed = aggregate_events(Path(sys.argv[1]))
-        if observed != published:
-            raise ValueError("Event data does not match the published aggregates.")
-        print("Event data matches published daily counts.")
-    analyze(published)
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "ab-test-event-data.csv"
+    observed = aggregate_events(source)
+    if observed != published:
+        raise ValueError("Event data does not match the published aggregates.")
+    print("Event data matches published daily counts.")
+    analyze(observed)
