@@ -38,7 +38,7 @@ B outperformed A on 22 of 23 calendar days. July 25 is a partial day with only 5
 - Null hypothesis: pA = pB; directional alternative: pB > pA.
 - One-sided two-proportion z-test with a significance level of 0.05.
 - Pooled standard error for hypothesis testing; unpooled Wald intervals for effect estimates.
-- Conversion rates and absolute/relative lift calculated from aggregate counts.
+- Event-level data aggregated by date and variant; conversion rates and effect sizes calculated from validated counts.
 
 ## Conclusion and recommendation
 Reject the null hypothesis. The treatment delivered a statistically significant increase in install-to-payment conversion. The analysis supports a conditional rollout, assuming no deterioration in guardrail metrics. In production, validate revenue, cancellations, refunds and retention before scaling, and ensure that any discount claim is truthful and substantiated.
@@ -50,14 +50,15 @@ The supplied workbook has 19,998 rows and 19,998 unique user IDs. The sample-rat
 - July 25 is a partial day; daily conversion rates should be interpreted cautiously.
 - Guardrail stability is a scenario assumption, not a verified result.
 - The experiment design measures paywall-to-purchase conversion; this analysis measures install-to-payment conversion. Their baselines are therefore not directly comparable.
-- The supplied workbook contains 19,998 distinct user IDs, with no repeated IDs. Public files contain verified group and daily aggregates rather than individual identifiers.
+- The supplied workbook contains 19,998 distinct user IDs, with no repeated IDs. The published event-level dataset excludes user IDs and retains timestamps, variant assignments and conversion outcomes. Its derived daily counts match the published aggregates exactly.
 
 ## Repository contents
 - [Full analysis report](report.md)
+- [De-identified event-level dataset](ab-test-event-data.csv) — 19,998 observations.
 - [Aggregate experiment data](experiment-summary.csv)
 - [Verified daily conversion data](daily-conversion.csv)
 - [Daily conversion chart](assets/daily-conversion.svg)
-- [Python analysis script](analysis.py) — run `python analysis.py` (Python 3.8+, no external dependencies).
+- [Python analysis script](analysis.py) — run `python analysis.py` to validate the event data against the daily aggregates and reproduce results (Python 3.8+, no external dependencies).
 - [Jupyter notebook](analysis.ipynb) — open in Jupyter from the repository directory.
 - [Conversion comparison chart](assets/conversion-comparison.svg)
 
