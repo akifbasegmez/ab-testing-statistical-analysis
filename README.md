@@ -2,6 +2,9 @@
 
 A product analytics case study evaluating subscription paywall messaging.
 
+
+![Project overview](assets/conversion-comparison.svg)
+
 ## Business question
 Does presenting a $4.99 subscription with a “50% off” message improve install-to-payment conversion compared with the standard offer?
 
@@ -41,11 +44,11 @@ Reject the null hypothesis. The treatment delivered a statistically significant 
 - Raw user-level data is not included. The CSV contains only two aggregate rows from the case study.
 
 ## Repository contents
-- [Aggregate experiment data](experiment-summary.csv).
-- [Reproducibility script](analysis.py) — uses Python's standard library. Run `python analysis.py` from this directory.
-
-## Full report
-[Read the detailed report](report.md)
+- [Full analysis report](report.md)
+- [Aggregate experiment data](experiment-summary.csv)
+- [Python analysis script](analysis.py) — run `python analysis.py` (Python 3.8+, no external dependencies).
+- [Jupyter notebook](analysis.ipynb) — open in Jupyter from the repository directory.
+- [Conversion comparison chart](assets/conversion-comparison.svg)
 
 ## Related project
 [A/B Testing — Experiment Design](https://github.com/akifbasegmez/ab-testing-experiment-design)
