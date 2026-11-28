@@ -33,12 +33,16 @@ The null hypothesis is rejected. Under the null hypothesis and test assumptions,
 The observed conversion lift supports a conditional rollout of the treatment. The case study assumes no material deterioration in secondary metrics; this has not been independently verified. Validate net revenue, refund and cancellation rates, and retention before expanding exposure. Ensure that the discount claim is accurate and substantiated.
 
 ### 4. Conversion over time
-The source report states that B outperformed A on 22 of the 23 calendar days. July 25 is a partial day, so its daily rate is less stable. The daily data is unavailable here; this observation cannot be independently reproduced from the aggregate counts.
+The verified daily counts show that B outperformed A on 22 of 23 calendar days. July 25 is a partial day with only 57 observations (26 control, 31 treatment); its conversion rates should be interpreted cautiously.
 
-### 5. Limitations and reproducibility
+![Daily conversion rate](assets/daily-conversion.svg)
+
+### 5. Data quality and reproducibility
+The workbook contains one record per unique user. The 50/50 sample-ratio mismatch test gives chi-square p = 0.843, indicating no evidence of an allocation imbalance.
+
 - Preserve user-level randomization and avoid stopping tests based on interim significance.
 - The planning case study uses paywall-to-purchase conversion; the results here use install-to-payment conversion. Do not compare their baseline percentages directly.
-- The included CSV contains aggregate group counts only, not user-level data.
-- Run `python analysis.py` to reproduce conversion rates, effect sizes, the z-test and the confidence interval for the difference.
+- The supplied workbook contains 19,998 distinct user IDs, with no repeated IDs. Public CSVs contain group and daily aggregates to avoid exposing individual identifiers.
+- Run `python analysis.py` to reproduce the study period, conversion rates, effect sizes, confidence intervals, z-test, sample-ratio check and daily comparison. To verify an available de-identified event-level CSV, run `python analysis.py path/to/event-data.csv`.
 
 This is a portfolio case study; no production rollout is claimed.
