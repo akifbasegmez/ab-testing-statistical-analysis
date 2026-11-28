@@ -1,6 +1,6 @@
 # A/B Testing — Statistical Analysis
 
-A product analytics case study evaluating subscription paywall messaging, completed as part of the GoIT Data Analytics program (October 2026).
+A product analytics case study evaluating subscription paywall messaging.
 
 ## Business question
 Does presenting a $4.99 subscription with a “50% off” message improve install-to-payment conversion compared with the standard offer?
@@ -32,17 +32,20 @@ Does presenting a $4.99 subscription with a “50% off” message improve instal
 - Conversion rates and absolute/relative lift calculated from aggregate counts.
 
 ## Conclusion and recommendation
-Reject the null hypothesis. The treatment delivered a statistically significant increase in install-to-payment conversion. The original report recommends a conditional rollout, assuming no deterioration in guardrail metrics. In production, validate revenue, cancellations, refunds and retention before scaling, and ensure that any discount claim is truthful and substantiated.
+Reject the null hypothesis. The treatment delivered a statistically significant increase in install-to-payment conversion. The analysis supports a conditional rollout, assuming no deterioration in guardrail metrics. In production, validate revenue, cancellations, refunds and retention before scaling, and ensure that any discount claim is truthful and substantiated.
 
 ## Limitations
 - July 25 is a partial day; daily conversion rates should be interpreted cautiously.
 - Guardrail stability is a scenario assumption, not a verified result.
-- The planning exercise measures paywall-to-purchase conversion; this analysis measures install-to-payment conversion. Their baselines are therefore not directly comparable.
-- Raw user-level data is not included. The CSV contains only two aggregate rows recovered from the original report.
+- The experiment design measures paywall-to-purchase conversion; this analysis measures install-to-payment conversion. Their baselines are therefore not directly comparable.
+- Raw user-level data is not included. The CSV contains only two aggregate rows from the case study.
 
 ## Repository contents
 - [Aggregate experiment data](experiment-summary.csv).
-- [Reproducibility script](analysis.py) — a portfolio supplement using Python's standard library. Run `python analysis.py` from this directory.
+- [Reproducibility script](analysis.py) — uses Python's standard library. Run `python analysis.py` from this directory.
+
+## Full report
+[Read the detailed report](report.md)
 
 ## Related project
 [A/B Testing — Experiment Design](https://github.com/akifbasegmez/ab-testing-experiment-design)
@@ -50,4 +53,4 @@ Reject the null hypothesis. The treatment delivered a statistically significant 
 ## Skills demonstrated
 A/B testing · Hypothesis testing · Two-proportion z-test · Confidence intervals · Conversion analysis · Effect size · Product decision-making
 
-This is an educational case study, not a live commercial experiment.
+This is a portfolio case study; no live deployment is claimed.
